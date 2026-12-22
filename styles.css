@@ -38,3 +38,46 @@
 .subscription-dialog{width:min(510px,calc(100% - 28px));max-height:90vh;overflow:auto;padding:0;border:1px solid #8b7bff55;border-radius:17px;background:#111a2d;color:var(--text);box-shadow:0 25px 100px #000b}.subscription-dialog::backdrop{background:#050914c9;backdrop-filter:blur(5px)}.subscription-dialog form{padding:25px;display:grid;gap:13px}.dialog-heading{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:3px}.dialog-heading h2{font:800 24px Manrope;margin:8px 0 0}.dialog-close{width:32px;height:32px;border:1px solid var(--line);border-radius:9px;background:#1a253a;color:white;font-size:20px;cursor:pointer}.subscription-dialog label{display:grid;gap:6px;color:#cbd2e2;font-size:11px;font-weight:600}.subscription-dialog input,.subscription-dialog select,.subscription-dialog textarea{font-size:13px}.subscription-dialog textarea{resize:vertical}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:5px}.dialog-footnote{font-size:10px;color:var(--muted);text-align:center;margin:0}
 @media(max-width:850px){.app-content-grid{grid-template-columns:1fr}.app-side{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.app-section{padding:60px 0}.app-heading{align-items:flex-start;flex-direction:column}.app-heading>.button{width:100%}.app-toolbar{align-items:stretch}.app-tabs{overflow-x:auto}.app-tab{white-space:nowrap}.app-tools{min-width:100%}.app-tools input{max-width:none;flex:1}.app-tools select{max-width:130px}.stats-grid{gap:8px}.stat-card{padding:14px}.app-side{grid-template-columns:1fr}.app-panel{padding:16px}.subscription-item{gap:8px;padding:10px}.item-meta{min-width:74px}.item-actions{gap:3px}.icon-action{width:27px;height:27px}.app-footer-actions{align-items:flex-start;flex-direction:column}.app-footer-actions>div{width:100%;justify-content:space-between}.form-row{grid-template-columns:1fr 1fr}}
+
+/* SUBTRACK mobile containment and tabbed workspace */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{min-width:0}
+.wrap{width:min(1160px,calc(100% - 48px));max-width:100%}
+.app-section,.app-heading,.app-toolbar,.app-content-grid,.app-panel,.app-side{min-width:0;max-width:100%}
+.app-section{overflow:hidden}
+.app-tabs{min-width:0;max-width:100%;flex-wrap:wrap}
+.app-tab{flex:0 0 auto}
+.subscription-item,.item-main,.item-meta{min-width:0}
+.subscription-item{max-width:100%}
+.item-meta strong,.upcoming-price{overflow-wrap:anywhere}
+.app-tools{min-width:0;max-width:100%}
+.app-tools input,.app-tools select{min-width:0;max-width:100%}
+.settings-panel{margin-top:16px}
+.account-status{display:flex;align-items:center;gap:9px;color:#cbd2e2;font-size:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#0d1627}
+.settings-help{font-size:12px;color:var(--muted);margin:12px 0}
+.settings-actions{display:flex;gap:16px;flex-wrap:wrap}
+.local-footer-note{font-size:10px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:560px){
+ .wrap{width:calc(100% - 28px)}
+ .topbar{height:auto;min-height:68px;gap:8px;flex-wrap:wrap;padding:12px 0}
+ .desktop-nav{display:none}
+ .top-actions{gap:6px;margin-left:auto}
+ .top-actions .button{padding:8px 10px;font-size:11px}
+ .app-section{padding:34px 0}
+ .app-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:7px;overflow:visible}
+ .app-tab{width:100%;white-space:normal;min-height:40px;padding:8px 6px;font-size:11px}
+ .app-toolbar{display:grid;gap:12px}
+ .app-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,135px);width:100%}
+ .app-tools input,.app-tools select{width:100%;max-width:none}
+ .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat-card{min-width:0;overflow:hidden}
+ .subscription-item{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px}
+ .service-avatar{width:34px;height:34px;grid-row:1}
+ .item-main{grid-column:2;grid-row:1}
+ .item-meta{grid-column:3;grid-row:1;text-align:right;min-width:0}
+ .item-actions{grid-column:2/4;justify-content:flex-end;margin:0}
+ .app-footer-actions{gap:8px}
+ .app-notice{width:calc(100% - 28px);left:14px;transform:translateY(20px);text-align:center}
+ .app-notice.show{transform:translateY(0)}
+}
