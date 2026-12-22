@@ -20,7 +20,43 @@
     <div class="top-actions"><button class="lang-switch" id="languageToggle" type="button" aria-label="Switch language">EN <span>⌄</span></button><a class="button button-small button-ghost" href="#demo" data-i18n="login">Connexion</a><a class="button button-small button-primary" href="#pricing" data-i18n="getStarted">Commencer</a></div>
   </header>
 
-  <main id="home">
+  <main id="home">\n
+    <section class="app-section wrap" id="app">
+      <div class="app-heading">
+        <div><div class="eyebrow"><span class="pulse"></span><span>SUBTRACK WORKSPACE</span></div><h2 data-app-i18n="dashTitle">Votre espace abonnements</h2><p data-app-i18n="dashLead">Ajoutez vos services et gardez le contrôle de vos dépenses récurrentes.</p></div>
+        <button class="button button-primary" id="addSubscriptionBtn" type="button"><span>＋</span><span data-app-i18n="add">Ajouter un abonnement</span></button>
+      </div>
+      <div class="app-toolbar">
+        <div class="app-tabs" role="tablist"><button class="app-tab active" data-view="overview" type="button" data-app-i18n="overview">Vue d'ensemble</button><button class="app-tab" data-view="subscriptions" type="button" data-app-i18n="subscriptions">Abonnements</button><button class="app-tab" data-view="calendar" type="button" data-app-i18n="calendar">Échéances</button></div>
+        <div class="app-tools"><input id="subscriptionSearch" type="search" placeholder="Rechercher…" aria-label="Rechercher un abonnement"><select id="categoryFilter" aria-label="Filtrer par catégorie"><option value="all">Toutes catégories</option><option>Streaming</option><option>Musique</option><option>Logiciel</option><option>Sport</option><option>Cloud</option><option>Autre</option></select></div>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span data-app-i18n="monthlyTotal">Dépenses mensuelles</span><strong id="monthlyTotal">0,00 €</strong><small data-app-i18n="monthlyEquivalent">Équivalent mensuel</small></article>
+        <article class="stat-card"><span data-app-i18n="yearlyTotal">Projection annuelle</span><strong id="yearlyTotal">0,00 €</strong><small data-app-i18n="yearlyEquivalent">Sur 12 mois</small></article>
+        <article class="stat-card"><span data-app-i18n="activeCount">Abonnements actifs</span><strong id="activeCount">0</strong><small data-app-i18n="activeLabel">Dans votre espace</small></article>
+        <article class="stat-card"><span data-app-i18n="nextPayment">Prochaine échéance</span><strong id="nextPayment">—</strong><small id="nextPaymentName" data-app-i18n="noPayment">Aucun paiement prévu</small></article>
+      </div>
+      <div class="app-content-grid">
+        <section class="app-panel subscriptions-panel" id="subscriptionView"><div class="panel-heading"><div><h3 id="listTitle" data-app-i18n="yourSubscriptions">Vos abonnements</h3><p data-app-i18n="listSubtitle">La liste de vos dépenses récurrentes</p></div><span class="count-pill" id="subscriptionCount">0</span></div><div id="subscriptionList" class="subscription-list"><div class="empty-state"><span class="empty-icon">⌁</span><strong data-app-i18n="emptyTitle">Votre espace est prêt</strong><p data-app-i18n="emptyText">Ajoutez votre premier abonnement pour commencer à suivre vos dépenses.</p><button class="button button-primary" id="emptyAddBtn" type="button" data-app-i18n="firstAdd">Ajouter mon premier abonnement</button></div></div></section>
+        <aside class="app-side">
+          <section class="app-panel"><div class="panel-heading"><div><h3 data-app-i18n="spendingBreakdown">Répartition des dépenses</h3><p data-app-i18n="monthlyByCategory">Par catégorie · par mois</p></div></div><div id="categoryBreakdown" class="breakdown"><p class="muted-empty" data-app-i18n="breakdownEmpty">Vos catégories apparaîtront ici.</p></div></section>
+          <section class="app-panel upcoming-panel"><div class="panel-heading"><div><h3 data-app-i18n="upcomingRenewals">Prochaines échéances</h3><p data-app-i18n="nextThirtyDays">Dans les 30 prochains jours</p></div></div><div id="upcomingList" class="upcoming-list"><p class="muted-empty" data-app-i18n="noRenewals">Aucune échéance à afficher.</p></div></section>
+        </aside>
+      </div>
+      <div class="app-footer-actions"><span class="local-note"><span class="secure-dot"></span><span data-app-i18n="localNote">Vos données sont enregistrées sur cet appareil.</span></span><div><button class="subtle-action" id="exportDataBtn" type="button" data-app-i18n="export">Exporter mes données</button><button class="subtle-action" id="clearDataBtn" type="button" data-app-i18n="clear">Effacer mes données</button></div></div>
+      <div class="app-notice" id="appNotice" role="status" aria-live="polite"></div>
+    </section>
+    <dialog class="subscription-dialog" id="subscriptionDialog"><form id="subscriptionForm" method="dialog">
+      <div class="dialog-heading"><div><div class="eyebrow" data-app-i18n="formEyebrow">VOTRE BUDGET, VOTRE RYTHME</div><h2 id="dialogTitle" data-app-i18n="newSubscription">Nouvel abonnement</h2></div><button class="dialog-close" type="button" id="closeDialog" aria-label="Fermer">×</button></div>
+      <label><span data-app-i18n="serviceName">Nom du service</span><input id="serviceName" name="name" maxlength="60" required placeholder="Ex. Netflix"></label>
+      <div class="form-row"><label><span data-app-i18n="price">Prix</span><input id="servicePrice" name="price" type="number" min="0.01" max="100000" step="0.01" required placeholder="9.99"></label><label><span data-app-i18n="currency">Devise</span><select id="serviceCurrency" name="currency"><option value="EUR">EUR €</option><option value="USD">USD $</option><option value="GBP">GBP £</option><option value="CHF">CHF</option></select></label></div>
+      <div class="form-row"><label><span data-app-i18n="frequency">Fréquence</span><select id="serviceFrequency" name="frequency"><option value="monthly" data-app-i18n="monthlyOpt">Mensuel</option><option value="yearly" data-app-i18n="yearlyOpt">Annuel</option><option value="weekly" data-app-i18n="weeklyOpt">Hebdomadaire</option><option value="quarterly" data-app-i18n="quarterlyOpt">Trimestriel</option></select></label><label><span data-app-i18n="nextDate">Prochaine échéance</span><input id="serviceDate" name="date" type="date" required></label></div>
+      <label><span data-app-i18n="category">Catégorie</span><select id="serviceCategory" name="category"><option>Streaming</option><option>Musique</option><option>Logiciel</option><option>Sport</option><option>Cloud</option><option>Autre</option></select></label>
+      <label><span data-app-i18n="notes">Note (facultatif)</span><textarea id="serviceNotes" name="notes" rows="2" maxlength="180" placeholder="Informations utiles…"></textarea></label>
+      <div class="dialog-actions"><button class="button button-ghost" type="button" id="cancelDialog" data-app-i18n="cancel">Annuler</button><button class="button button-primary" type="submit" id="saveSubscription" data-app-i18n="save">Enregistrer</button></div>
+      <p class="dialog-footnote" data-app-i18n="dialogPrivacy">Aucune connexion bancaire. Vous saisissez vous-même vos informations.</p>
+    </form></dialog>
+
     <section class="hero wrap">
       <div class="hero-copy">
         <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">UNE VISION CLAIRE DE VOS DÉPENSES</span></div>
